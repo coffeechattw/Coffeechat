@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Salon 探店沙龍</title>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <link href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css)" rel="stylesheet">
+    <style>
+        @import url('[https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap](https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap)');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f3f4f6;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Noto Serif TC', serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .text-brand { color: #8C6239; }
+        .bg-brand { background-color: #8C6239; }
+        .border-brand { border-color: #8C6239; }
+        .bg-cream { background-color: #FDFBF7; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div class="bg-cream w-full max-w-[400px] h-[100vh] sm:h-[850px] sm:rounded-[40px] shadow-2xl relative overflow-hidden flex flex-col sm:border-[8px] border-gray-800">
+        <header class="bg-cream/90 backdrop-blur-md px-6 py-4 sticky top-0 z-50 border-b border-gray-100 flex justify-between items-center">
+            <h1 class="text-xl font-semibold text-brand tracking-wider">Café Salon</h1>
+            <div class="flex items-center space-x-3">
+                <button class="text-gray-400 hover:text-brand"><i class="fa-regular fa-bell"></i></button>
+                <div class="w-8 h-8 rounded-full bg-gray-200 overflow-hidden border border-gray-300">
+                    <img src="[https://i.pravatar.cc/100?img=5](https://i.pravatar.cc/100?img=5)" alt="個人頭像" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto no-scrollbar relative" id="main-content">
+            <!-- 1. 大廳視圖 -->
+            <div id="view-home" class="p-6 pb-24 block">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2 serif">尋找一場<br>充滿質感的午後對話</h2>
+                <p class="text-sm text-gray-500 mb-6">拒絕無效社交，只與頻率相同的人喝杯好咖啡。</p>
+
+                <div class="flex space-x-3 mb-6 overflow-x-auto no-scrollbar pb-2">
+                    <button class="px-5 py-2 bg-brand text-white rounded-full text-sm whitespace-nowrap shadow-md">全部</button>
+                    <button class="px-5 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">台中</button>
+                    <button class="px-5 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">台北</button>
+                    <button class="px-5 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">台南</button>
+                    <button class="px-5 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">高雄</button>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- 台中卡片 -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 relative">
+                        <div class="absolute top-4 right-4 bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-md">台中市南屯區</div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded-full"><i class="fa-solid fa-lightbulb mr-1"></i>AI與自媒體</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-800 mb-1 serif">清水模秘境：科技與美學的碰撞</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fa-solid fa-location-dot mr-1"></i> 某預約制精品咖啡廳</p>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-gray-400 mb-1">成員 (2/4人)</p>
+                                <div class="flex -space-x-2">
+                                    <img src="[https://i.pravatar.cc/100?img=1](https://i.pravatar.cc/100?img=1)" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                    <img src="[https://i.pravatar.cc/100?img=2](https://i.pravatar.cc/100?img=2)" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                    <div class="w-8 h-8 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-xs text-gray-400">+2</div>
+                                </div>
+                            </div>
+                            <button onclick="joinEvent('台中清水模秘境局')" class="bg-gray-800 text-white px-5 py-2 rounded-xl text-sm hover:bg-black transition">申請加入</button>
+                        </div>
+                    </div>
+
+                    <!-- 台北卡片 -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 relative">
+                        <div class="absolute top-4 right-4 bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-md">台北市大安區</div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="bg-rose-100 text-rose-700 text-xs px-2 py-1 rounded-full"><i class="fa-solid fa-palette mr-1"></i>設計與生活</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-800 mb-1 serif">昭和復古咖啡：獨立品牌交流</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fa-solid fa-location-dot mr-1"></i> 秋山珈琲 (暫定)</p>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-gray-400 mb-1">成員 (3/4人)</p>
+                                <div class="flex -space-x-2">
+                                    <img src="[https://i.pravatar.cc/100?img=3](https://i.pravatar.cc/100?img=3)" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                    <img src="[https://i.pravatar.cc/100?img=4](https://i.pravatar.cc/100?img=4)" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                    <img src="[https://i.pravatar.cc/100?img=5](https://i.pravatar.cc/100?img=5)" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                </div>
+                            </div>
+                            <button onclick="joinEvent('台北昭和復古局')" class="bg-gray-800 text-white px-5 py-2 rounded-xl text-sm hover:bg-black transition">申請加入</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 聊天列表 -->
+            <div id="view-chat-list" class="p-6 pb-24 hidden h-full flex flex-col">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 serif">私密交流空間</h2>
+                <p class="text-xs text-gray-500 mb-4 bg-gray-100 p-3 rounded-lg"><i class="fa-solid fa-shield-halved text-brand mr-1"></i> 安全提示：平台內建完整通訊功能，無需交換私人 LINE ID 即可完成訂位與討論。</p>
+                <div class="space-y-4">
+                    <div onclick="openChatRoom()" class="flex items-center p-3 bg-white rounded-xl shadow-sm border border-gray-100 cursor-pointer hover:bg-gray-50">
+                        <div class="relative w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center text-brand text-xl flex-shrink-0">
+                            <i class="fa-solid fa-mug-hot"></i>
+                            <div class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white"></div>
+                        </div>
+                        <div class="ml-4 flex-1">
+                            <div class="flex justify-between items-center mb-1">
+                                <h4 class="font-medium text-gray-800 text-sm">台中清水模秘境局 (4)</h4>
+                                <span class="text-xs text-gray-400">14:30</span>
+                            </div>
+                            <p class="text-xs text-gray-500 truncate">艾倫 (發起人): 請問大家這週六下午兩點可以嗎？我先訂位！</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 聊天室內部 -->
+            <div id="view-chat-room" class="hidden h-full flex flex-col bg-white absolute inset-0 z-40">
+                <div class="bg-cream px-4 py-3 flex items-center border-b border-gray-200">
+                    <button onclick="closeChatRoom()" class="text-gray-600 mr-4"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div>
+                        <h3 class="font-medium text-gray-800 text-sm">台中清水模秘境局</h3>
+                        <p class="text-xs text-brand">4 人在線 · AI與自媒體</p>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50" id="chat-messages">
+                    <div class="flex justify-center">
+                        <span class="text-xs text-gray-400 bg-gray-200 px-3 py-1 rounded-full">你已成功加入此局</span>
+                    </div>
+                    <div class="flex items-start">
+                        <img src="[https://i.pravatar.cc/100?img=1](https://i.pravatar.cc/100?img=1)" class="w-8 h-8 rounded-full mr-2" alt="Alan">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1 ml-1">艾倫 (發起人)</p>
+                            <div class="bg-white border border-gray-200 text-gray-700 text-sm p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[250px]">
+                                歡迎加入！我們目前有三個人了，主要是想聊聊大家對 AI 工具應用在工作的看法，請問大家這週六下午兩點可以嗎？
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <img src="[https://i.pravatar.cc/100?img=2](https://i.pravatar.cc/100?img=2)" class="w-8 h-8 rounded-full mr-2" alt="Sara">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1 ml-1">莎拉</p>
+                            <div class="bg-white border border-gray-200 text-gray-700 text-sm p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[250px]">
+                                週六兩點沒問題👌 我剛好帶了一本相關的書可以分享。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 bg-white border-t border-gray-200 flex items-center">
+                    <button class="text-gray-400 mr-3 hover:text-brand"><i class="fa-solid fa-image"></i></button>
+                    <input type="text" id="message-input" placeholder="說點什麼..." class="flex-1 bg-gray-100 text-sm rounded-full px-4 py-2 focus:outline-none focus:ring-1 focus:ring-brand">
+                    <button onclick="sendMessage()" class="ml-3 w-8 h-8 bg-brand text-white rounded-full flex items-center justify-center hover:bg-amber-800">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. 發起聚會 -->
+            <div id="view-create" class="p-6 pb-24 hidden">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 serif">發起一場下午茶</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">目標城市</label>
+                        <select class="w-full border-gray-200 bg-white border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand">
+                            <option>請選擇城市</option>
+                            <option>台北</option>
+                            <option>台中</option>
+                            <option>台南</option>
+                            <option>高雄</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">核心話題 (標籤)</label>
+                        <input type="text" placeholder="例如：美學、創業、設計..." class="w-full border-gray-200 border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">心儀的咖啡廳</label>
+                        <input type="text" placeholder="如果有特別想去的店可以填寫" class="w-full border-gray-200 border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">聚會介紹</label>
+                        <textarea rows="4" placeholder="簡單介紹一下你想聊什麼..." class="w-full border-gray-200 border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand"></textarea>
+                    </div>
+                    <button class="w-full bg-brand text-white font-medium py-3 rounded-xl shadow-lg hover:bg-amber-800 transition">
+                        發佈審核
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bg-white border-t border-gray-100 absolute bottom-0 w-full flex justify-around items-center py-3 pb-6 sm:pb-3 z-50">
+            <button onclick="switchTab('home')" class="nav-btn active flex flex-col items-center text-gray-400 w-1/4" id="nav-home">
+                <i class="fa-solid fa-compass text-xl mb-1"></i>
+                <span class="text-[10px]">探索</span>
+            </button>
+            <button onclick="switchTab('create')" class="nav-btn flex flex-col items-center text-gray-400 w-1/4" id="nav-create">
+                <i class="fa-solid fa-plus text-xl mb-1"></i>
+                <span class="text-[10px]">發起</span>
+            </button>
+            <button onclick="switchTab('chat')" class="nav-btn flex flex-col items-center text-gray-400 w-1/4 relative" id="nav-chat">
+                <div class="relative">
+                    <i class="fa-solid fa-comment-dots text-xl mb-1"></i>
+                    <span id="chat-badge" class="absolute -top-1 -right-2 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full hidden">1</span>
+                </div>
+                <span class="text-[10px]">交流</span>
+            </button>
+            <button class="nav-btn flex flex-col items-center text-gray-400 w-1/4">
+                <i class="fa-regular fa-user text-xl mb-1"></i>
+                <span class="text-[10px]">我的</span>
+            </button>
+        </nav>
+
+        <div id="toast" class="absolute top-20 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-sm px-6 py-3 rounded-full opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+            成功發送申請！
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-chat-list').classList.add('hidden');
+            document.getElementById('view-create').classList.add('hidden');
+            document.getElementById('view-chat-room').classList.add('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-brand');
+                btn.classList.add('text-gray-400');
+            });
+
+            if (tabName === 'home') {
+                document.getElementById('view-home').classList.remove('hidden');
+                document.getElementById('nav-home').classList.add('text-brand');
+                document.getElementById('nav-home').classList.remove('text-gray-400');
+            } else if (tabName === 'chat') {
+                document.getElementById('view-chat-list').classList.remove('hidden');
+                document.getElementById('nav-chat').classList.add('text-brand');
+                document.getElementById('nav-chat').classList.remove('text-gray-400');
+                document.getElementById('chat-badge').classList.add('hidden');
+            } else if (tabName === 'create') {
+                document.getElementById('view-create').classList.remove('hidden');
+                document.getElementById('nav-create').classList.add('text-brand');
+                document.getElementById('nav-create').classList.remove('text-gray-400');
+            }
+        }
+
+        function joinEvent(eventName) {
+            const toast = document.getElementById('toast');
+            toast.innerText = `已成功申請加入「${eventName}」，請前往交流分頁與成員對話！`;
+            toast.classList.remove('opacity-0');
+            document.getElementById('chat-badge').classList.remove('hidden');
+            setTimeout(() => { toast.classList.add('opacity-0'); }, 3000);
+        }
+
+        function openChatRoom() {
+            document.getElementById('view-chat-list').classList.add('hidden');
+            document.getElementById('view-chat-room').classList.remove('hidden');
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function closeChatRoom() {
+            document.getElementById('view-chat-room').classList.add('hidden');
+            document.getElementById('view-chat-list').classList.remove('hidden');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            if (message === '') return;
+            const chatContainer = document.getElementById('chat-messages');
+            const myMessageHTML = `
+                <div class="flex items-start justify-end mt-4">
+                    <div>
+                        <div class="bg-brand text-white text-sm p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[250px]">
+                            ${message}
+                        </div>
+                    </div>
+                </div>
+            `;
+            chatContainer.insertAdjacentHTML('beforeend', myMessageHTML);
+            input.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        document.getElementById('message-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        switchTab('home');
+    </script>
+</body>
+</html>
